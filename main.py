@@ -556,8 +556,7 @@ class OracleDBManager:
             self.connection = oracledb.connect(
                 user=self.username, 
                 password=self.password, 
-                dsn=dsn,
-                encoding="UTF-8"
+                dsn=dsn
             )
             self.cursor = self.connection.cursor()
             logger.info("✓ Oracle Database connected successfully!")
