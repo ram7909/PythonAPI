@@ -1,0 +1,39 @@
+# FastAPI and Web Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database
+cx-Oracle==8.3.0
+
+# Authentication & Security
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.1.3
+pyjwt
+
+# Environment Variables
+python-dotenv
+
+# Web Scraping
+requests
+beautifulsoup4
+lxml
+
+# Data Processing
+pandas
+openpyxl
+xlrd
+
+# PDF Generation
+reportlab
+
+# Rate Limiting
+slowapi
+
+# Validation
+pydantic
+email-validator
+
+# Utilities
+python-dateutil
