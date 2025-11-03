@@ -15,7 +15,7 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse
 import time
-import cx_Oracle
+import oracledb
 import traceback
 import logging
 from contextlib import asynccontextmanager
@@ -552,8 +552,8 @@ class OracleDBManager:
     def connect(self) -> bool:
         """Establish Oracle database connection"""
         try:
-            dsn = cx_Oracle.makedsn(self.hostname, self.port, service_name=self.service_name)
-            self.connection = cx_Oracle.connect(
+            dsn = oracledb.makedsn(self.hostname, self.port, service_name=self.service_name)
+            self.connection = oracledb.connect(
                 user=self.username, 
                 password=self.password, 
                 dsn=dsn,
@@ -731,7 +731,7 @@ class OracleDBManager:
                 RETURNING USER_AUTH_KID INTO :8
             """
         
-            user_kid_var = self.cursor.var(cx_Oracle.NUMBER)
+            user_kid_var = self.cursor.var(oracledb.NUMBER)
         
             self.cursor.execute(insert_query, [
                email,
@@ -821,7 +821,7 @@ class OracleDBManager:
                 RETURNING BACKLINKSINPUT_KID INTO :14
             """
             
-            record_id_var = self.cursor.var(cx_Oracle.NUMBER)
+            record_id_var = self.cursor.var(oracledb.NUMBER)
             current_date = data.date if data.date else datetime.now().strftime('%Y-%m-%d')
             current_time = datetime.now().strftime('%H:%M:%S')
             
@@ -872,7 +872,7 @@ class OracleDBManager:
                 RETURNING BACKLINKSAUDITOUTPUT_KID INTO :14
             """
             
-            output_kid_var = self.cursor.var(cx_Oracle.NUMBER)
+            output_kid_var = self.cursor.var(oracledb.NUMBER)
             
             self.cursor.execute(insert_query, [
                 audit_data['input_record_id'],
@@ -916,7 +916,7 @@ class OracleDBManager:
                 RETURNING USER_KID INTO :6
             """
             
-            user_kid_var = self.cursor.var(cx_Oracle.NUMBER)
+            user_kid_var = self.cursor.var(oracledb.NUMBER)
             
             self.cursor.execute(insert_query, [
                 input_kid,
@@ -950,7 +950,7 @@ class OracleDBManager:
                 RETURNING SESSION_KID INTO :8
             """
             
-            session_kid_var = self.cursor.var(cx_Oracle.NUMBER)
+            session_kid_var = self.cursor.var(oracledb.NUMBER)
             
             self.cursor.execute(insert_query, [
                 session_id,
